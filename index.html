@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>【店名】｜冷凍食材・餐飲批發商品型錄</title>
+<style>
+:root{--bg:#fff7ea;--paper:#fffdf8;--ink:#3b2a1e;--muted:#8a7360;--line:#efdfc8;--accent:#d9541e;--accent2:#f2a33a;}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;-webkit-text-size-adjust:100%}
+.hero{background:linear-gradient(135deg,#d9541e,#f2a33a);color:#fff;padding:34px 20px 30px;position:relative;overflow:hidden}
+.hero .shop{display:inline-block;background:rgba(255,255,255,.22);padding:4px 14px;border-radius:99px;font-weight:700;letter-spacing:.08em;font-size:15px}
+.hero h1{margin:14px 0 6px;font-size:30px;line-height:1.25;font-weight:900;letter-spacing:.02em}
+.hero p{margin:0;font-size:16px;opacity:.95}
+.hero .bg{position:absolute;right:-8px;bottom:-18px;font-size:92px;opacity:.18;letter-spacing:6px;white-space:nowrap}
+.chips{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.chips span{background:#fff;color:var(--accent);font-weight:800;border-radius:99px;padding:3px 13px;font-size:14px}
+.sec{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:12px;padding:14px 16px;color:#fff;background:var(--c)}
+.sec-h .ic{font-size:30px;line-height:1;background:rgba(255,255,255,.22);border-radius:14px;width:52px;height:52px;display:flex;align-items:center;justify-content:center;flex:none}
+.sec-h h2{margin:0;font-size:21px;font-weight:900;line-height:1.2}
+.sec-h small{display:block;opacity:.92;font-size:13px;margin-top:2px}
+.sec-h .n{margin-left:auto;background:rgba(255,255,255,.25);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;white-space:nowrap}
+.sub{margin:0;padding:10px 16px 4px;font-weight:800;color:var(--c);font-size:15px;display:flex;align-items:center;gap:8px}
+.sub:before{content:"";width:5px;height:16px;border-radius:3px;background:var(--c)}
+.sp{color:var(--muted);font-size:13px}
+
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 120px}
+.hero{border-radius:0 0 26px 26px;margin:0 -14px}
+.steps{display:flex;gap:8px;margin:16px 0 4px}
+.steps div{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:13px;color:var(--muted)}
+.steps b{display:block;color:var(--accent);font-size:15px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,247,234,.96);backdrop-filter:blur(6px);margin:0 -14px;padding:8px 14px;border-bottom:1px solid var(--line);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:6px 13px;font-size:14px;font-weight:700}
+nav a:active{background:var(--accent2)}
+.search{margin:14px 0 6px}
+.search input{width:100%;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+.search input:focus{outline:none;border-color:var(--accent)}
+.sec{margin-top:16px;scroll-margin-top:60px}
+.items{padding:2px 8px 10px}
+.it{display:flex;align-items:center;gap:10px;padding:9px 8px;border-bottom:1px dashed var(--line);cursor:pointer;border-radius:10px}
+.it:last-child{border-bottom:0}
+.it input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border:2px solid #d8c3a5;border-radius:7px;background:#fff;margin:0;display:grid;place-content:center;cursor:pointer}
+.it input:checked{background:var(--c);border-color:var(--c)}
+.it input:checked:after{content:"✓";color:#fff;font-weight:900;font-size:16px;line-height:1}
+.it:has(input:checked){background:#fff1dc}
+.it .t{flex:1;min-width:0;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.it .nm{font-weight:700;font-size:16px}
+.it .sp{text-align:right;margin-left:auto}
+.hide{display:none!important}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px 0}
+.order{margin-top:22px;background:#fff;border:2px solid var(--accent);border-radius:20px;padding:20px 16px}
+.order h2{margin:0 0 4px;font-size:22px;color:var(--accent)}
+.order p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.ct{display:grid;gap:8px;margin-bottom:14px}
+.ct div{display:flex;gap:10px;background:#fff7ea;border-radius:12px;padding:10px 14px;align-items:center}
+.ct b{width:64px;color:var(--muted);font-size:14px;flex:none}
+.ct span{font-weight:800;font-size:17px}
+textarea{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:14px;padding:12px;font-size:15px;font-family:inherit;background:#fffdf8;color:var(--ink);resize:vertical}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:900;font-size:17px;padding:14px;margin-top:10px;font-family:inherit;cursor:pointer}
+.btn.sec2{background:#fff;color:var(--muted);border:1.5px solid var(--line);font-size:15px;font-weight:700;padding:10px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin:18px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;box-shadow:0 -6px 20px rgba(80,40,0,.08)}
+.bar .cnt{font-size:14px;color:var(--muted);flex:none}
+.bar .cnt b{color:var(--accent);font-size:20px}
+.bar button{flex:1;margin:0;max-width:420px;margin-left:auto;padding:12px}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#3b2a1e;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:40;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media(min-width:620px){.hero h1{font-size:38px}.hero{padding:44px 28px 38px}.hero .bg{font-size:130px}}
+</style></head><body>
+<div class="wrap">
+<header class="hero"><div class="bg">🍤🍗🥦</div>
+<span class="shop">【店名】</span>
+<h1>冷凍食材・餐飲批發<br>一站採購</h1>
+<p>水產、肉品、炸物、火鍋料、蔬菜、醬料、罐頭，備料一次看齊。</p>
+<div class="chips"><span>9 大類</span><span>共 172 個品項</span><span>價格歡迎詢價</span></div></header>
+<div class="steps"><div><b>① 勾選</b>點選有興趣的品項</div><div><b>② 複製</b>按下方「複製詢價文字」</div><div><b>③ 貼到 LINE</b>傳給我們報價</div></div>
+<nav><a href="#seafood">🦐 水產</a><a href="#fried">🍗 炸物・裹粉</a><a href="#meat">🥩 肉品</a><a href="#hotpot">🍲 火鍋料</a><a href="#veg">🥦 冷凍蔬菜</a><a href="#sauce">🥫 醬料・醬汁</a><a href="#side">🥗 小菜</a><a href="#other">🍨 冷凍加工・點心・其他</a><a href="#canned">🥫 常溫品・罐頭</a><a href="#order">📝 詢價</a></nav>
+<div class="search"><input id="q" type="search" placeholder="🔍 搜尋品項，例如：蝦、薯條、雞" autocomplete="off"></div>
+<div class="empty" id="empty">找不到符合的品項，換個關鍵字試試。</div>
+<section class="sec" id="seafood" style="--c:#1f7a8c"><div class="sec-h"><div class="ic">🦐</div><div><h2>水產</h2><small>蝦、魚、貝、花枝魷魚</small></div><div class="n">34 項</div></div>
+<div class="items">
+<label class="it"><input type="checkbox" value="白蝦仁原料30/40"><span class="t"><span class="nm">白蝦仁原料30/40</span><span class="sp">1.5kg*8包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="白蝦仁原料40/50"><span class="t"><span class="nm">白蝦仁原料40/50</span><span class="sp">1.5kg*8包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="龍蝦剖半"><span class="t"><span class="nm">龍蝦剖半</span><span class="sp">31p/箱、10kg</span></span></label>
+<label class="it"><input type="checkbox" value="4p草蝦450g"><span class="t"><span class="nm">4p草蝦450g</span><span class="sp">12盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="5p草蝦"><span class="t"><span class="nm">5p草蝦</span><span class="sp">450g*12盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="6p草蝦"><span class="t"><span class="nm">6p草蝦</span><span class="sp">360g*12盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="10p草蝦"><span class="t"><span class="nm">10p草蝦</span><span class="sp">430g*12盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="白蝦20~80"><span class="t"><span class="nm">白蝦20~80</span><span class="sp">依不同品牌</span></span></label>
+<label class="it"><input type="checkbox" value="熟白蝦"><span class="t"><span class="nm">熟白蝦</span><span class="sp">依品牌不同</span></span></label>
+<label class="it"><input type="checkbox" value="鳳尾蝦21/25"><span class="t"><span class="nm">鳳尾蝦21/25</span><span class="sp">15KG/箱</span></span></label>
+<label class="it"><input type="checkbox" value="拉長白蝦(4L)"><span class="t"><span class="nm">拉長白蝦(4L)</span><span class="sp">12P*30盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="22p比目魚"><span class="t"><span class="nm">22p比目魚</span><span class="sp">6kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="24p比目魚"><span class="t"><span class="nm">24p比目魚</span><span class="sp">6kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="26p比目魚"><span class="t"><span class="nm">26p比目魚</span><span class="sp">6kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="28p比目魚"><span class="t"><span class="nm">28p比目魚</span><span class="sp">6kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="5/6比目魚"><span class="t"><span class="nm">5/6比目魚</span><span class="sp">6kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="魷魚丁"><span class="t"><span class="nm">魷魚丁</span><span class="sp">1kg*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="魷魚圈(S)"><span class="t"><span class="nm">魷魚圈(S)</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="刻花魷魚"><span class="t"><span class="nm">刻花魷魚</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="潮鯛魚片300/400"><span class="t"><span class="nm">潮鯛魚片300/400</span><span class="sp">10kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="鱸魚排300/400"><span class="t"><span class="nm">鱸魚排300/400</span><span class="sp">10kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="半殼扇貝7/8"><span class="t"><span class="nm">半殼扇貝7/8</span><span class="sp">500g*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="珍珠貝"><span class="t"><span class="nm">珍珠貝</span><span class="sp">1kg*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="24p鮭魚"><span class="t"><span class="nm">24p鮭魚</span><span class="sp">6kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="生干貝3S"><span class="t"><span class="nm">生干貝3S</span><span class="sp">1kg*10盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="生干貝4S"><span class="t"><span class="nm">生干貝4S</span><span class="sp">1kg*10盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="鮑魚24p"><span class="t"><span class="nm">鮑魚24p</span></span></label>
+<label class="it"><input type="checkbox" value="船凍透抽21/25"><span class="t"><span class="nm">船凍透抽21/25</span><span class="sp">不定重</span></span></label>
+<label class="it"><input type="checkbox" value="帶頭花枝"><span class="t"><span class="nm">帶頭花枝</span><span class="sp">18kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="蛤仔肉"><span class="t"><span class="nm">蛤仔肉</span><span class="sp">1kg*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="章魚丁"><span class="t"><span class="nm">章魚丁</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="生蠔清肉3L"><span class="t"><span class="nm">生蠔清肉3L</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="軟絲300/400"><span class="t"><span class="nm">軟絲300/400</span><span class="sp">10KG/箱&lt;3A&gt;</span></span></label>
+<label class="it"><input type="checkbox" value="阿根廷魷魚(身)"><span class="t"><span class="nm">阿根廷魷魚(身)</span><span class="sp">18kg/箱</span></span></label>
+</div>
+</section>
+<section class="sec" id="fried" style="--c:#d9822b"><div class="sec-h"><div class="ic">🍗</div><div><h2>炸物・裹粉</h2><small>薯條、雞塊、炸雞、裹粉排類</small></div><div class="n">20 項</div></div>
+<h3 class="sub">炸物</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="65090薯條"><span class="t"><span class="nm">65090薯條</span><span class="sp">2KG*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="2200薯條"><span class="t"><span class="nm">2200薯條</span><span class="sp">2.26KG*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="1/4薯條"><span class="t"><span class="nm">1/4薯條</span><span class="sp">2kg*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="QQ棒"><span class="t"><span class="nm">QQ棒</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="香香雞"><span class="t"><span class="nm">香香雞</span><span class="sp">1kg*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="紐澳良二節翅"><span class="t"><span class="nm">紐澳良二節翅</span><span class="sp">1kg*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="紐澳良翅小腿"><span class="t"><span class="nm">紐澳良翅小腿</span><span class="sp">1kg*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="原味雞柳條"><span class="t"><span class="nm">原味雞柳條</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="勁爆香脆雞"><span class="t"><span class="nm">勁爆香脆雞</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="(大成)燒烤2節翅"><span class="t"><span class="nm">(大成)燒烤2節翅</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="黑胡椒雞塊"><span class="t"><span class="nm">黑胡椒雞塊</span><span class="sp">3kg*4包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="啾C雞塊"><span class="t"><span class="nm">啾C雞塊</span><span class="sp">1KG*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="(正點)鹽酥雞"><span class="t"><span class="nm">(正點)鹽酥雞</span><span class="sp">500G*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="裹粉二節翅"><span class="t"><span class="nm">裹粉二節翅</span><span class="sp">1KG*10包/箱</span></span></label>
+</div>
+<h3 class="sub">裹粉類</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="客製炸肉餅"><span class="t"><span class="nm">客製炸肉餅</span></span></label>
+<label class="it"><input type="checkbox" value="里肌炸豬排"><span class="t"><span class="nm">里肌炸豬排</span></span></label>
+<label class="it"><input type="checkbox" value="起司里肌炸豬排"><span class="t"><span class="nm">起司里肌炸豬排</span></span></label>
+<label class="it"><input type="checkbox" value="藍帶豬排"><span class="t"><span class="nm">藍帶豬排</span></span></label>
+<label class="it"><input type="checkbox" value="藍帶雞排"><span class="t"><span class="nm">藍帶雞排</span></span></label>
+<label class="it"><input type="checkbox" value="黃金炸豬排A"><span class="t"><span class="nm">黃金炸豬排A</span></span></label>
+</div>
+</section>
+<section class="sec" id="meat" style="--c:#b5483a"><div class="sec-h"><div class="ic">🥩</div><div><h2>肉品</h2><small>漢堡肉、醃漬排柳、雞鴨、豬肉、烤串</small></div><div class="n">31 項</div></div>
+<h3 class="sub">漢堡肉類</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="優質牛肉堡"><span class="t"><span class="nm">優質牛肉堡</span></span></label>
+<label class="it"><input type="checkbox" value="原汁牛肉堡"><span class="t"><span class="nm">原汁牛肉堡</span></span></label>
+<label class="it"><input type="checkbox" value="優質豬肉堡"><span class="t"><span class="nm">優質豬肉堡</span></span></label>
+<label class="it"><input type="checkbox" value="原汁豬肉堡"><span class="t"><span class="nm">原汁豬肉堡</span></span></label>
+<label class="it"><input type="checkbox" value="優質雞肉堡"><span class="t"><span class="nm">優質雞肉堡</span></span></label>
+<label class="it"><input type="checkbox" value="香雞漢堡肉"><span class="t"><span class="nm">香雞漢堡肉</span></span></label>
+</div>
+<h3 class="sub">浸漬類</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="黑胡椒牛柳"><span class="t"><span class="nm">黑胡椒牛柳</span></span></label>
+<label class="it"><input type="checkbox" value="墨西哥豬柳"><span class="t"><span class="nm">墨西哥豬柳</span></span></label>
+<label class="it"><input type="checkbox" value="煙燻雞柳"><span class="t"><span class="nm">煙燻雞柳</span></span></label>
+<label class="it"><input type="checkbox" value="黑胡椒牛排"><span class="t"><span class="nm">黑胡椒牛排</span></span></label>
+<label class="it"><input type="checkbox" value="各式風味豬排"><span class="t"><span class="nm">各式風味豬排</span></span></label>
+<label class="it"><input type="checkbox" value="花草檸檬雞腿排"><span class="t"><span class="nm">花草檸檬雞腿排</span></span></label>
+<label class="it"><input type="checkbox" value="匈牙利雞腿排"><span class="t"><span class="nm">匈牙利雞腿排</span></span></label>
+</div>
+<h3 class="sub">雞鴨</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="帶骨鴨腿"><span class="t"><span class="nm">帶骨鴨腿</span><span class="sp">15KG/箱</span></span></label>
+<label class="it"><input type="checkbox" value="7兩清腿肉(台灣)"><span class="t"><span class="nm">7兩清腿肉(台灣)</span><span class="sp">12kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="6兩清腿肉(進口)"><span class="t"><span class="nm">6兩清腿肉(進口)</span><span class="sp">12kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="雞肉丁"><span class="t"><span class="nm">雞肉丁</span><span class="sp">1kg*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="煙燻鴨胸"><span class="t"><span class="nm">煙燻鴨胸</span><span class="sp">不定重</span></span></label>
+<label class="it"><input type="checkbox" value="櫻桃鴨(原木)"><span class="t"><span class="nm">櫻桃鴨(原木)</span><span class="sp">10kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="墨西哥半雞"><span class="t"><span class="nm">墨西哥半雞</span><span class="sp">380G</span></span></label>
+<label class="it"><input type="checkbox" value="羅馬半雞"><span class="t"><span class="nm">羅馬半雞</span><span class="sp">460G</span></span></label>
+</div>
+<h3 class="sub">豬肉</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="豬腩排"><span class="t"><span class="nm">豬腩排</span><span class="sp">不定重</span></span></label>
+<label class="it"><input type="checkbox" value="帶骨梅花排"><span class="t"><span class="nm">帶骨梅花排</span><span class="sp">18kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="戰斧豬排"><span class="t"><span class="nm">戰斧豬排</span><span class="sp">不定重</span></span></label>
+<label class="it"><input type="checkbox" value="西班牙松阪豬"><span class="t"><span class="nm">西班牙松阪豬</span><span class="sp">10kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="土司火腿"><span class="t"><span class="nm">土司火腿</span><span class="sp">1kg*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="培根丁"><span class="t"><span class="nm">培根丁</span><span class="sp">1kg*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="香燻培根"><span class="t"><span class="nm">香燻培根</span><span class="sp">1kg*12包/箱</span></span></label>
+</div>
+<h3 class="sub">烤物</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="G尾椎串"><span class="t"><span class="nm">G尾椎串</span><span class="sp">100包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="豬五花肉串"><span class="t"><span class="nm">豬五花肉串</span><span class="sp">100包/箱</span></span></label>
+</div>
+<h3 class="sub">素食</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="素牛排"><span class="t"><span class="nm">素牛排</span><span class="sp">70P/箱</span></span></label>
+</div>
+</section>
+<section class="sec" id="hotpot" style="--c:#c2410c"><div class="sec-h"><div class="ic">🍲</div><div><h2>火鍋料</h2><small>丸餃、魚板、麻吉燒</small></div><div class="n">17 項</div></div>
+<div class="items">
+<label class="it"><input type="checkbox" value="甜不辣條"><span class="t"><span class="nm">甜不辣條</span><span class="sp">3KG/包</span></span></label>
+<label class="it"><input type="checkbox" value="魚豆腐"><span class="t"><span class="nm">魚豆腐</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="蟹味棒(日見)"><span class="t"><span class="nm">蟹味棒(日見)</span><span class="sp">5斤*4包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="蝦餃"><span class="t"><span class="nm">蝦餃</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="蛋餃"><span class="t"><span class="nm">蛋餃</span><span class="sp">1KG*8包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="魚板(小紅莓)"><span class="t"><span class="nm">魚板(小紅莓)</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="九層花枝翅"><span class="t"><span class="nm">九層花枝翅</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="凍豆腐"><span class="t"><span class="nm">凍豆腐</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="西北花生麻吉燒"><span class="t"><span class="nm">西北花生麻吉燒</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="西北起司麻吉燒"><span class="t"><span class="nm">西北起司麻吉燒</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="花枝漿"><span class="t"><span class="nm">花枝漿</span><span class="sp">2斤*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="黃金魚蛋"><span class="t"><span class="nm">黃金魚蛋</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="龍蝦沙拉丸"><span class="t"><span class="nm">龍蝦沙拉丸</span><span class="sp">5斤*4包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="小貢丸"><span class="t"><span class="nm">小貢丸</span><span class="sp">5斤*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="黃金起司條"><span class="t"><span class="nm">黃金起司條</span><span class="sp">5斤*4包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="麻吉燒"><span class="t"><span class="nm">麻吉燒</span><span class="sp">5斤*4包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="松葉蟹味腿"><span class="t"><span class="nm">松葉蟹味腿</span><span class="sp">270G*20包/箱</span></span></label>
+</div>
+</section>
+<section class="sec" id="veg" style="--c:#4d8b31"><div class="sec-h"><div class="ic">🥦</div><div><h2>冷凍蔬菜</h2><small>蔬菜、玉米、毛豆、芋頭</small></div><div class="n">19 項</div></div>
+<div class="items">
+<label class="it"><input type="checkbox" value="青花菜"><span class="t"><span class="nm">青花菜</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="白花菜"><span class="t"><span class="nm">白花菜</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="敏豆段"><span class="t"><span class="nm">敏豆段</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="甜豆"><span class="t"><span class="nm">甜豆</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="紅丁"><span class="t"><span class="nm">紅丁</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="紅蘿蔔球"><span class="t"><span class="nm">紅蘿蔔球</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="紅蘿蔔梅花片"><span class="t"><span class="nm">紅蘿蔔梅花片</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="混合菜"><span class="t"><span class="nm">混合菜</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="馬鈴薯丁"><span class="t"><span class="nm">馬鈴薯丁</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="馬鈴薯塊"><span class="t"><span class="nm">馬鈴薯塊</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="毛豆仁"><span class="t"><span class="nm">毛豆仁</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="(鹽味)毛豆莢"><span class="t"><span class="nm">(鹽味)毛豆莢</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="(原味)毛豆莢"><span class="t"><span class="nm">(原味)毛豆莢</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="冷凍菠菜"><span class="t"><span class="nm">冷凍菠菜</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="玉米粒"><span class="t"><span class="nm">玉米粒</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="秋葵"><span class="t"><span class="nm">秋葵</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="青豆仁"><span class="t"><span class="nm">青豆仁</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="芋頭角"><span class="t"><span class="nm">芋頭角</span><span class="sp">3KG*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="芋頭丁"><span class="t"><span class="nm">芋頭丁</span><span class="sp">1KG*15包/箱</span></span></label>
+</div>
+</section>
+<section class="sec" id="sauce" style="--c:#a0522d"><div class="sec-h"><div class="ic">🥫</div><div><h2>醬料・醬汁</h2><small>沙拉醬、義大利麵醬、各式醬料</small></div><div class="n">12 項</div></div>
+<h3 class="sub">沙拉醬類</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="蛋黃沙拉醬"><span class="t"><span class="nm">蛋黃沙拉醬</span></span></label>
+<label class="it"><input type="checkbox" value="各式風味沙拉醬"><span class="t"><span class="nm">各式風味沙拉醬</span></span></label>
+<label class="it"><input type="checkbox" value="法式沙拉醬"><span class="t"><span class="nm">法式沙拉醬</span></span></label>
+<label class="it"><input type="checkbox" value="蜂蜜芥末醬"><span class="t"><span class="nm">蜂蜜芥末醬</span></span></label>
+<label class="it"><input type="checkbox" value="千島沙拉醬"><span class="t"><span class="nm">千島沙拉醬</span></span></label>
+<label class="it"><input type="checkbox" value="塔塔沙拉醬"><span class="t"><span class="nm">塔塔沙拉醬</span></span></label>
+</div>
+<h3 class="sub">醬汁</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="義大利肉醬"><span class="t"><span class="nm">義大利肉醬</span><span class="sp">3kg*7包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="紅醬"><span class="t"><span class="nm">紅醬</span><span class="sp">3kg*7包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="黑醬"><span class="t"><span class="nm">黑醬</span><span class="sp">3kg*7包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="青醬"><span class="t"><span class="nm">青醬</span><span class="sp">3kg*7包/箱</span></span></label>
+</div>
+<h3 class="sub">其他醬料</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="凱薩醬"><span class="t"><span class="nm">凱薩醬</span><span class="sp">1kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="千島醬"><span class="t"><span class="nm">千島醬</span><span class="sp">1kg*10包/箱</span></span></label>
+</div>
+</section>
+<section class="sec" id="side" style="--c:#7b5ea7"><div class="sec-h"><div class="ic">🥗</div><div><h2>小菜</h2><small>涼拌小菜、佐餐小品</small></div><div class="n">11 項</div></div>
+<div class="items">
+<label class="it"><input type="checkbox" value="越乃華"><span class="t"><span class="nm">越乃華</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="美味裙帶絲"><span class="t"><span class="nm">美味裙帶絲</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="調味海蜇絲"><span class="t"><span class="nm">調味海蜇絲</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="辣味高麗菜"><span class="t"><span class="nm">辣味高麗菜</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="佃煮黑豆"><span class="t"><span class="nm">佃煮黑豆</span><span class="sp">1.43KG*12盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="柚香蓮藕"><span class="t"><span class="nm">柚香蓮藕</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="珍味魚卵"><span class="t"><span class="nm">珍味魚卵</span><span class="sp">500G*24盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="芥末杏鮑菇"><span class="t"><span class="nm">芥末杏鮑菇</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="椒香川耳"><span class="t"><span class="nm">椒香川耳</span><span class="sp">600G*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="貴妃鮑片"><span class="t"><span class="nm">貴妃鮑片</span><span class="sp">600G*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="水煮蓮藕片"><span class="t"><span class="nm">水煮蓮藕片</span><span class="sp">3KG*5包/箱</span></span></label>
+</div>
+</section>
+<section class="sec" id="other" style="--c:#c0568a"><div class="sec-h"><div class="ic">🍨</div><div><h2>冷凍加工・點心・其他</h2><small>加工食品、點心、其他</small></div><div class="n">18 項</div></div>
+<h3 class="sub">冷凍加工</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="冷凍玉米漿"><span class="t"><span class="nm">冷凍玉米漿</span><span class="sp">2kg*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="達人披薩絲"><span class="t"><span class="nm">達人披薩絲</span><span class="sp">1KG*12包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="珍Q香腸"><span class="t"><span class="nm">珍Q香腸</span><span class="sp">3kg*4包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="冰烤地瓜"><span class="t"><span class="nm">冰烤地瓜</span><span class="sp">3kg*6包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="碎肉丁"><span class="t"><span class="nm">碎肉丁</span><span class="sp">18kg/箱</span></span></label>
+<label class="it"><input type="checkbox" value="鵝肝醬"><span class="t"><span class="nm">鵝肝醬</span><span class="sp">不定重</span></span></label>
+<label class="it"><input type="checkbox" value="豬肉凍"><span class="t"><span class="nm">豬肉凍</span><span class="sp">不定重</span></span></label>
+<label class="it"><input type="checkbox" value="冷凍玉米筍"><span class="t"><span class="nm">冷凍玉米筍</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="冷凍(切段)玉米筍"><span class="t"><span class="nm">冷凍(切段)玉米筍</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="香燻G片"><span class="t"><span class="nm">香燻G片</span><span class="sp">1KG*15包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="帕馬森起司絲"><span class="t"><span class="nm">帕馬森起司絲</span><span class="sp">1KG*10包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="銀絲卷"><span class="t"><span class="nm">銀絲卷</span><span class="sp">20粒*20包/箱</span></span></label>
+<label class="it"><input type="checkbox" value="(正點)杏鮑菇"><span class="t"><span class="nm">(正點)杏鮑菇</span><span class="sp">500G*20包/箱</span></span></label>
+</div>
+<h3 class="sub">點心</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="原味烤不爆Q心"><span class="t"><span class="nm">原味烤不爆Q心</span><span class="sp">12盒/箱</span></span></label>
+<label class="it"><input type="checkbox" value="黑糖麻糬"><span class="t"><span class="nm">黑糖麻糬</span><span class="sp">12盒/箱</span></span></label>
+</div>
+<h3 class="sub">其他</h3>
+<div class="items">
+<label class="it"><input type="checkbox" value="泡菜"><span class="t"><span class="nm">泡菜</span><span class="sp">3kg/包</span></span></label>
+<label class="it"><input type="checkbox" value="三色蛋"><span class="t"><span class="nm">三色蛋</span><span class="sp">5斤/盒</span></span></label>
+<label class="it"><input type="checkbox" value="生魚片"><span class="t"><span class="nm">生魚片</span><span class="sp">不定重</span></span></label>
+</div>
+</section>
+<section class="sec" id="canned" style="--c:#8a6d1d"><div class="sec-h"><div class="ic">🥫</div><div><h2>常溫品・罐頭</h2><small>罐頭、常溫食材</small></div><div class="n">10 項</div></div>
+<div class="items">
+<label class="it"><input type="checkbox" value="(雄鹿)玉米粒"><span class="t"><span class="nm">(雄鹿)玉米粒</span><span class="sp">750oz*6罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="(永偉)玉米粒"><span class="t"><span class="nm">(永偉)玉米粒</span><span class="sp">340G*24罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="玉米筍110/130"><span class="t"><span class="nm">玉米筍110/130</span><span class="sp">#N1*6罐/箱L</span></span></label>
+<label class="it"><input type="checkbox" value="洋菇片"><span class="t"><span class="nm">洋菇片</span><span class="sp">&lt;1930G&gt;#1*6罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="台鳳牌鳳梨碎片"><span class="t"><span class="nm">台鳳牌鳳梨碎片</span><span class="sp">#N1*6罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="橘子片"><span class="t"><span class="nm">橘子片</span><span class="sp">850G*12罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="水蜜桃"><span class="t"><span class="nm">水蜜桃</span><span class="sp">820G*12罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="可美特蕃茄糊"><span class="t"><span class="nm">可美特蕃茄糊</span><span class="sp">3.2KG*6罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="可果美蕃茄醬"><span class="t"><span class="nm">可果美蕃茄醬</span><span class="sp">3.3KG*6罐/箱</span></span></label>
+<label class="it"><input type="checkbox" value="綜合麻糬"><span class="t"><span class="nm">綜合麻糬</span><span class="sp">15G*48入*12盒/箱</span></span></label>
+</div>
+</section>
+<section class="order" id="order">
+<h2>📝 詢價／下訂</h2>
+<p>勾選品項後，複製文字貼到 LINE 傳給我們，我們會回覆價格與供貨。</p>
+<div class="ct">
+<div><b>店名</b><span>【店名】</span></div>
+<div><b>聯絡人</b><span>【請填寫】</span></div>
+<div><b>電話</b><span>【請填寫】</span></div>
+<div><b>LINE</b><span>【請填寫】</span></div></div>
+<textarea id="out" readonly placeholder="請先在上方勾選有興趣的品項，這裡會出現詢價文字。"></textarea>
+<button class="btn" id="copy2">📋 複製詢價文字</button>
+<button class="btn sec2" id="clear">清除全部勾選</button>
+</section>
+<p class="foot">本型錄僅列品名與規格，價格與供貨請洽詢價。</p>
+</div>
+<div class="bar"><div class="cnt">已選 <b id="cnt">0</b> 項</div><button class="btn" id="copy">📋 複製詢價文字</button></div>
+<div class="toast" id="toast"></div>
+<script>
+const boxes=[...document.querySelectorAll('.it input')];
+const out=document.getElementById('out'),cnt=document.getElementById('cnt');
+function text(){const a=boxes.filter(b=>b.checked).map(b=>b.value);return a.length?'我想詢價：'+a.join('、'):''}
+function upd(){cnt.textContent=boxes.filter(b=>b.checked).length;out.value=text()}
+boxes.forEach(b=>b.addEventListener('change',upd));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2200)}
+async function copy(){const s=text();if(!s){toast('請先勾選有興趣的品項');return}
+try{await navigator.clipboard.writeText(s)}catch(e){out.removeAttribute('readonly');out.select();out.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(_){};out.setAttribute('readonly','')}
+toast('已複製，貼到 LINE 就可以了 ✅')}
+document.getElementById('copy').onclick=copy;document.getElementById('copy2').onclick=copy;
+document.getElementById('clear').onclick=()=>{boxes.forEach(b=>b.checked=false);upd()};
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{const k=q.value.trim().toLowerCase();let any=false;
+document.querySelectorAll('.sec').forEach(s=>{let vis=0;
+s.querySelectorAll('.it').forEach(l=>{const m=!k||l.textContent.toLowerCase().includes(k);l.classList.toggle('hide',!m);if(m)vis++});
+s.querySelectorAll('.items').forEach(d=>{const h=d.previousElementSibling;const v=d.querySelector('.it:not(.hide)');d.classList.toggle('hide',!v);if(h&&h.classList.contains('sub'))h.classList.toggle('hide',!v)});
+s.classList.toggle('hide',!vis);if(vis)any=true});
+document.getElementById('empty').style.display=any?'none':'block'});
+</script></body></html>
